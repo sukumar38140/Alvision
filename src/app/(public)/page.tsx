@@ -25,7 +25,7 @@ export default function HomePage() {
       image: '/images/case_cart_recovery.png'
     },
     {
-      title: 'Rubicorn Tech Integration Campaign',
+      title: 'Sanath Tech Integration Campaign',
       category: 'Web Tech & Campaign Strategy',
       metric: '10M Reach',
       detail: 'Leveraged native channels to introduce custom SaaS suites, scaling organic sign-ups by 45..',
