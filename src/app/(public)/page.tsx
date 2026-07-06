@@ -5,6 +5,9 @@ import Link from 'next/link';
 import { ArrowRight, ChevronRight, Eye, Film, Sparkles, TrendingUp, Users, Quote } from 'lucide-react';
 import ScrollReveal from '@/components/ScrollReveal';
 import ParticlesBackground from '@/components/ParticlesBackground';
+import AdvancedParallax from '@/components/AdvancedParallax';
+import RevealText from '@/components/RevealText';
+import Magnetic from '@/components/Magnetic';
 
 export default function HomePage() {
   const [activeService, setActiveService] = useState(0);
@@ -121,8 +124,12 @@ export default function HomePage() {
         <ParticlesBackground />
 
         {/* Ambient floating orbs */}
-        <div className="absolute top-20 right-[15%] w-72 h-72 bg-sky-200/10 rounded-full blur-3xl animate-blob-drift pointer-events-none" aria-hidden="true" />
-        <div className="absolute bottom-32 left-[10%] w-56 h-56 bg-blue-200/8 rounded-full blur-3xl animate-blob-drift pointer-events-none" style={{ animationDelay: '4s' }} aria-hidden="true" />
+        <AdvancedParallax speed={0.4} className="absolute top-20 right-[15%] pointer-events-none z-0">
+          <div className="w-72 h-72 bg-sky-200/10 rounded-full blur-3xl animate-blob-drift" />
+        </AdvancedParallax>
+        <AdvancedParallax speed={-0.3} className="absolute bottom-32 left-[10%] pointer-events-none z-0">
+          <div className="w-56 h-56 bg-blue-200/8 rounded-full blur-3xl animate-blob-drift" style={{ animationDelay: '4s' }} />
+        </AdvancedParallax>
 
         {/* Viewfinder simulated grid overlay in sky blue tint */}
         <div className="absolute inset-0 z-0 opacity-20 pointer-events-none" aria-hidden="true">
@@ -154,19 +161,21 @@ export default function HomePage() {
               We help creators, brands and businesses grow through storytelling, media and digital strategy.
             </p>
             <div className="pt-6 animate-hero-entrance-delay-3">
-              <Link
-                href="/services"
-                aria-label="Explore Alvision Media Studio and Services"
-                className="group inline-flex items-center gap-2 text-sm font-bold tracking-wider uppercase font-manrope border-b-2 border-alvision-blue pb-1 text-alvision-secondary hover:text-alvision-blue hover:border-alvision-blue transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alvision-blue rounded-sm px-1"
-              >
-                Explore Our Work
-                <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true" />
-              </Link>
+              <Magnetic>
+                <Link
+                  href="/services"
+                  aria-label="Explore Alvision Media Studio and Services"
+                  className="group inline-flex items-center gap-2 text-sm font-bold tracking-wider uppercase font-manrope border-b-2 border-alvision-blue pb-1 text-alvision-secondary hover:text-alvision-blue hover:border-alvision-blue transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alvision-blue rounded-sm px-1 btn-shimmer"
+                >
+                  Explore Our Work
+                  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true" />
+                </Link>
+              </Magnetic>
             </div>
           </div>
 
           {/* Right Visual Image Column */}
-          <div className="lg:col-span-5 relative group overflow-hidden rounded-3xl border border-sky-100 shadow-lg bg-white p-3.5 animate-hero-entrance-delay-4 animate-float-slow">
+          <AdvancedParallax speed={-0.12} className="lg:col-span-5 relative group overflow-hidden rounded-3xl border border-sky-100 shadow-lg bg-white p-3.5 animate-hero-entrance-delay-4 animate-float-slow z-10">
             <img 
               src="/images/hero_cinematic_studio.png" 
               alt="Alvision Cinematic Production Camera Setup"
@@ -174,7 +183,7 @@ export default function HomePage() {
             />
             {/* Decorative animated accent */}
             <div className="absolute -bottom-1 -right-1 w-20 h-20 border-b-2 border-r-2 border-alvision-blue/30 rounded-br-3xl animate-pulse-glow pointer-events-none" aria-hidden="true" />
-          </div>
+          </AdvancedParallax>
         </div>
       </section>
 
@@ -192,9 +201,11 @@ export default function HomePage() {
             {/* Left statement */}
             <ScrollReveal variant="fade-right" className="lg:col-span-6">
               <span className="text-[10px] font-bold tracking-[0.25em] text-slate-455 uppercase block mb-6 font-inter">About Us</span>
-              <h2 className="font-manrope font-800 text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-tight text-studio-deep-dark mb-4">
-                Creating Impactful Content Across Platforms
-              </h2>
+              <RevealText 
+                text="Creating Impactful Content Across Platforms" 
+                className="font-manrope font-800 text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-tight text-studio-deep-dark mb-4" 
+                as="h2" 
+              />
               <div className="w-20 h-1 bg-alvision-blue/60 mt-6 animate-shimmer" aria-hidden="true" />
             </ScrollReveal>
 
@@ -244,7 +255,11 @@ export default function HomePage() {
             <div className="flex justify-between items-end mb-8 md:mb-10">
               <div>
                 <span className="text-[10px] font-bold tracking-[0.25em] text-slate-455 uppercase block mb-4 font-inter">Portfolio</span>
-                <h2 className="font-manrope font-800 text-4xl sm:text-6xl text-studio-deep-dark">Selected Work</h2>
+                <RevealText 
+                  text="Selected Work" 
+                  className="font-manrope font-800 text-4xl sm:text-6xl text-studio-deep-dark" 
+                  as="h2" 
+                />
               </div>
               <Link 
                 href="/services" 
@@ -392,7 +407,11 @@ export default function HomePage() {
           <ScrollReveal variant="fade-up">
             <div>
               <span className="text-[10px] font-bold tracking-[0.25em] text-slate-450 uppercase block mb-4 font-inter">Network Desk</span>
-              <h2 className="font-manrope font-800 text-4xl sm:text-6xl text-studio-deep-dark">Our Channels</h2>
+              <RevealText 
+                text="Our Channels" 
+                className="font-manrope font-800 text-4xl sm:text-6xl text-studio-deep-dark" 
+                as="h2" 
+              />
             </div>
           </ScrollReveal>
           <ScrollReveal variant="fade" delay={300}>
@@ -497,7 +516,11 @@ export default function HomePage() {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8">
               <div>
                 <span className="text-[10px] font-bold tracking-[0.25em] text-slate-450 uppercase block mb-3 font-inter">Endorsements</span>
-                <h2 className="font-manrope font-800 text-4xl text-studio-deep-dark">Client Transcripts</h2>
+                <RevealText 
+                  text="Client Transcripts" 
+                  className="font-manrope font-800 text-4xl text-studio-deep-dark" 
+                  as="h2" 
+                />
               </div>
               <div className="flex gap-2.5 mt-4 md:mt-0" role="tablist" aria-label="Testimonial slider controls">
                 {testimonials.map((_, idx) => (

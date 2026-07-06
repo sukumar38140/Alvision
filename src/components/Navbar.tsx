@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowRight } from 'lucide-react';
+import Magnetic from './Magnetic';
 
 export function LogoGlyph({ className = "h-5 w-5", fill = "#0EA5E9" }) {
   return (
@@ -85,29 +86,32 @@ export default function Navbar() {
 
           <nav role="navigation" aria-label="Main navigation" className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                href={link.path}
-                className={`text-[12px] font-semibold tracking-widest uppercase transition-colors duration-300 font-inter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alvision-blue rounded-md px-2 py-1 nav-link-hover ${
-                  isActive(link.path) 
-                    ? 'text-alvision-blue font-bold active' 
-                    : 'text-studio-deep-dark/60 hover:text-studio-deep-dark'
-                }`}
-              >
-                {link.name}
-              </Link>
+              <Magnetic key={link.path}>
+                <Link
+                  href={link.path}
+                  className={`text-[12px] font-semibold tracking-widest uppercase transition-colors duration-300 font-inter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alvision-blue rounded-md px-2 py-1 nav-link-hover ${
+                    isActive(link.path) 
+                      ? 'text-alvision-blue font-bold active' 
+                      : 'text-studio-deep-dark/60 hover:text-studio-deep-dark'
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              </Magnetic>
             ))}
           </nav>
 
           {/* Let's Talk CTA */}
           <div className="hidden md:flex items-center">
-            <Link
-              href="/contact"
-              aria-label="Contact Alvision team to start a project"
-              className="text-[12px] font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 font-manrope border-b pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alvision-blue rounded-sm px-1 text-studio-deep-dark border-studio-deep-dark/15 hover:text-alvision-blue hover:border-alvision-blue"
-            >
-              Let's Talk <ArrowRight size={12} aria-hidden="true" />
-            </Link>
+            <Magnetic>
+              <Link
+                href="/contact"
+                aria-label="Contact Alvision team to start a project"
+                className="text-[12px] font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 font-manrope border-b pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alvision-blue rounded-sm px-1 text-studio-deep-dark border-studio-deep-dark/15 hover:text-alvision-blue hover:border-alvision-blue"
+              >
+                Let's Talk <ArrowRight size={12} aria-hidden="true" />
+              </Link>
+            </Magnetic>
           </div>
 
           {/* Mobile Menu Button */}
