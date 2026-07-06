@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Play, Users, Eye, Film, ArrowUpRight } from 'lucide-react';
+import ScrollReveal from '@/components/ScrollReveal';
 
 export default function ChannelsPage() {
   const channels = [
@@ -95,13 +96,19 @@ export default function ChannelsPage() {
       {/* 1. Header Hero */}
       <section className="py-8 md:py-12 text-center relative z-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="text-gradient-blue text-xs md:text-sm font-extrabold uppercase tracking-widest block mb-4">MEDIA NETWORK</span>
-          <h1 className="font-manrope font-900 text-4xl sm:text-5xl md:text-6xl mb-6">
-            Our Native Creator Network
-          </h1>
-          <p className="max-w-2xl mx-auto text-slate-500 text-base md:text-lg leading-relaxed font-inter">
-            We build, curate, and scale digital channels in-house. With over 3M combined subscribers, we provide brands with direct organic distribution.
-          </p>
+          <ScrollReveal variant="fade-down" duration={600}>
+            <span className="text-gradient-blue text-xs md:text-sm font-extrabold uppercase tracking-widest block mb-4">MEDIA NETWORK</span>
+          </ScrollReveal>
+          <ScrollReveal variant="fade-up" delay={100} duration={700}>
+            <h1 className="font-manrope font-800 text-4xl sm:text-5xl md:text-6xl mb-6">
+              Our Native Creator Network
+            </h1>
+          </ScrollReveal>
+          <ScrollReveal variant="fade-up" delay={200} duration={700}>
+            <p className="max-w-2xl mx-auto text-slate-500 text-base md:text-lg leading-relaxed font-inter">
+              We build, curate, and scale digital channels in-house. With over 3M combined subscribers, we provide brands with direct organic distribution.
+            </p>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -110,90 +117,91 @@ export default function ChannelsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {channels.map((chan, idx) => (
-              <div 
-                key={idx} 
-                className="bg-white border border-slate-200/40 rounded-3xl overflow-hidden flex flex-col justify-between h-[540px] hover:shadow-lg hover:shadow-sky-100/30 transition-all duration-300 group shadow-sm"
-              >
-                {/* Top Banner Cover Image */}
-                <div className="h-48 overflow-hidden relative border-b border-slate-100" aria-hidden="true">
-                  <img 
-                    src={chan.image} 
-                    alt={chan.name} 
-                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700 pointer-events-none" 
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="text-[10px] font-extrabold font-inter uppercase tracking-widest text-slate-500 px-2.5 py-1 rounded bg-white border border-slate-200 shadow-sm">
-                      {chan.cat}
-                    </span>
+              <ScrollReveal key={idx} variant="fade-up" delay={idx * 100} duration={650}>
+                <div 
+                  className="bg-white border border-slate-200/40 rounded-3xl overflow-hidden flex flex-col justify-between h-[540px] shadow-sm card-hover-tilt group"
+                >
+                  {/* Top Banner Cover Image */}
+                  <div className="h-48 overflow-hidden relative border-b border-slate-100" aria-hidden="true">
+                    <img 
+                      src={chan.image} 
+                      alt={chan.name} 
+                      className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700 pointer-events-none" 
+                    />
+                    <div className="absolute top-4 left-4">
+                      <span className="text-[10px] font-extrabold font-inter uppercase tracking-widest text-slate-500 px-2.5 py-1 rounded bg-white border border-slate-200 shadow-sm">
+                        {chan.cat}
+                      </span>
+                    </div>
+                    <div className="absolute top-4 right-4 bg-white rounded-full p-2 border border-slate-200 shadow-sm hover:bg-slate-50 transition-colors">
+                      <a 
+                        href={chan.url} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="text-slate-500 hover:text-red-500 transition-colors block"
+                      >
+                        <Play size={16} />
+                      </a>
+                    </div>
                   </div>
-                  <div className="absolute top-4 right-4 bg-white rounded-full p-2 border border-slate-200 shadow-sm hover:bg-slate-50 transition-colors">
-                    <a 
-                      href={chan.url} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="text-slate-500 hover:text-red-500 transition-colors block"
-                    >
-                      <Play size={16} />
-                    </a>
+
+                  {/* Inner Body Content */}
+                  <div className="p-6 md:p-8 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="font-manrope font-bold text-2xl text-dark-navy leading-tight mb-3 group-hover:text-alvision-blue transition-colors duration-300">{chan.name}</h3>
+                      <p className="text-slate-550 text-xs leading-relaxed font-inter mb-4 line-clamp-3">
+                        {chan.desc}
+                      </p>
+                    </div>
+
+                    {/* Growth Chart / Graph representation */}
+                    <div className="mb-4 bg-slate-50 border border-slate-200/40 rounded-xl p-3 flex items-center justify-between shadow-sm">
+                      <div className="text-left">
+                        <span className="text-[9px] uppercase tracking-wider text-slate-550 font-inter block">Growth Trend</span>
+                        <span className="text-gradient-blue font-bold text-xs font-manrope">Scaling upward</span>
+                      </div>
+                      {/* Miniature SVG line chart */}
+                      <svg className="w-[100px] h-[30px] text-alvision-blue overflow-visible" viewBox="0 0 120 40" fill="none">
+                        <path
+                          d={chan.growthData}
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                        />
+                        <circle cx="120" cy="10" r="4" fill="#0EA5E9" />
+                      </svg>
+                    </div>
+
+                    {/* Metrics Footer */}
+                    <div className="border-t border-slate-200 pt-4 flex justify-between items-center text-xs font-inter">
+                      <div className="flex items-center gap-1.5">
+                        <Users size={14} className={chan.textAccent} />
+                        <div>
+                          <span className="text-[9px] text-slate-500 block -mb-0.5">Subscribers</span>
+                          <strong className="text-xs font-manrope font-bold text-dark-navy">{chan.subs}</strong>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-1.5">
+                        <Eye size={14} className={chan.textAccent} />
+                        <div>
+                          <span className="text-[9px] text-slate-500 block -mb-0.5">Total Views</span>
+                          <strong className="text-xs font-manrope font-bold text-dark-navy">{chan.views}</strong>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-1.5">
+                        <Film size={14} className={chan.textAccent} />
+                        <div>
+                          <span className="text-[9px] text-slate-500 block -mb-0.5">Videos</span>
+                          <strong className="text-xs font-manrope font-bold text-dark-navy">{chan.videos}</strong>
+                        </div>
+                      </div>
+                    </div>
                   </div>
+
                 </div>
-
-                {/* Inner Body Content */}
-                <div className="p-6 md:p-8 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-manrope font-bold text-2xl text-dark-navy leading-tight mb-3">{chan.name}</h3>
-                    <p className="text-slate-500 text-xs leading-relaxed font-inter mb-4 line-clamp-3">
-                      {chan.desc}
-                    </p>
-                  </div>
-
-                  {/* Growth Chart / Graph representation */}
-                  <div className="mb-4 bg-slate-50 border border-slate-200/40 rounded-xl p-3 flex items-center justify-between shadow-sm">
-                    <div className="text-left">
-                      <span className="text-[9px] uppercase tracking-wider text-slate-550 font-inter block">Growth Trend</span>
-                      <span className="text-gradient-blue font-bold text-xs font-manrope">Scaling upward</span>
-                    </div>
-                    {/* Miniature SVG line chart */}
-                    <svg className="w-[100px] h-[30px] text-alvision-blue overflow-visible" viewBox="0 0 120 40" fill="none">
-                      <path
-                        d={chan.growthData}
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                      />
-                      <circle cx="120" cy="10" r="4" fill="#0EA5E9" />
-                    </svg>
-                  </div>
-
-                  {/* Metrics Footer */}
-                  <div className="border-t border-slate-200 pt-4 flex justify-between items-center text-xs font-inter">
-                    <div className="flex items-center gap-1.5">
-                      <Users size={14} className={chan.textAccent} />
-                      <div>
-                        <span className="text-[9px] text-slate-500 block -mb-0.5">Subscribers</span>
-                        <strong className="text-xs font-manrope font-bold text-dark-navy">{chan.subs}</strong>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      <Eye size={14} className={chan.textAccent} />
-                      <div>
-                        <span className="text-[9px] text-slate-500 block -mb-0.5">Total Views</span>
-                        <strong className="text-xs font-manrope font-bold text-dark-navy">{chan.views}</strong>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      <Film size={14} className={chan.textAccent} />
-                      <div>
-                        <span className="text-[9px] text-slate-500 block -mb-0.5">Videos</span>
-                        <strong className="text-xs font-manrope font-bold text-dark-navy">{chan.videos}</strong>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -201,18 +209,18 @@ export default function ChannelsPage() {
 
       {/* 3. CTA to Creators */}
       <section className="py-10 bg-slate-50 border-t border-slate-200/40 relative">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <ScrollReveal variant="blur" duration={700} className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h2 className="font-manrope font-bold text-2xl md:text-3xl mb-4 text-dark-navy">Are You a Creator Looking to Scale?</h2>
           <p className="text-slate-500 text-sm max-w-xl mx-auto mb-8 font-inter leading-relaxed">
             We help regional Tamil and English creators with production, brand sponsorship outreach, thumbnail optimization, and catalog distribution.
           </p>
           <a
             href="/careers"
-            className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-alvision-blue to-glow-blue text-deep-black font-manrope font-bold text-sm rounded-full hover:scale-105 transition-transform"
+            className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-alvision-blue to-glow-blue text-deep-black font-manrope font-bold text-sm rounded-full hover:scale-105 transition-transform btn-shimmer"
           >
             Apply to Join Creator Network <ArrowUpRight size={16} />
           </a>
-        </div>
+        </ScrollReveal>
       </section>
 
     </div>

@@ -27,7 +27,7 @@ export default function ScrollReveal({
   variant = 'fade-up',
   delay = 0,
   duration = 700,
-  threshold = 0.15,
+  threshold = 0.05,
   once = true,
   distance = 40,
   as: Tag = 'div',
@@ -48,7 +48,7 @@ export default function ScrollReveal({
           setIsVisible(false);
         }
       },
-      { threshold, rootMargin: '0px 0px -40px 0px' }
+      { threshold, rootMargin: '0px 0px 50px 0px' }
     );
 
     observer.observe(el);

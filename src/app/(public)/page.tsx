@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ChevronRight, Eye, Film, Sparkles, TrendingUp, Users, Quote } from 'lucide-react';
 import ScrollReveal from '@/components/ScrollReveal';
+import ParticlesBackground from '@/components/ParticlesBackground';
 
 export default function HomePage() {
   const [activeService, setActiveService] = useState(0);
@@ -117,6 +118,7 @@ export default function HomePage() {
         className="relative min-h-screen flex items-center bg-studio-light text-studio-deep-dark overflow-hidden pt-28 pb-10 md:pt-32 md:pb-0"
       >
         <div className="film-grain" />
+        <ParticlesBackground />
 
         {/* Ambient floating orbs */}
         <div className="absolute top-20 right-[15%] w-72 h-72 bg-sky-200/10 rounded-full blur-3xl animate-blob-drift pointer-events-none" aria-hidden="true" />
@@ -258,7 +260,7 @@ export default function HomePage() {
             {selectedWork.map((work, idx) => (
               <ScrollReveal key={idx} variant="fade-up" delay={idx * 120} duration={700}>
                 <article 
-                  className="bg-white border border-slate-200/40 rounded-3xl overflow-hidden flex flex-col justify-between h-[520px] card-hover-lift group"
+                  className="bg-white border border-slate-200/40 rounded-3xl overflow-hidden flex flex-col justify-between h-[520px] card-hover-tilt group"
                 >
                   {/* Top visual graphic */}
                   <div className="h-44 overflow-hidden relative border-b border-slate-100" aria-hidden="true">
@@ -410,7 +412,7 @@ export default function HomePage() {
             {channels.map((chan, idx) => (
               <div 
                 key={idx}
-                className="bg-white text-studio-deep-dark rounded-3xl overflow-hidden w-[320px] sm:w-[380px] h-[480px] flex flex-col justify-between shrink-0 snap-start relative group shadow-sm border border-sky-100 card-hover-lift"
+                className="bg-white text-studio-deep-dark rounded-3xl overflow-hidden w-[320px] sm:w-[380px] h-[480px] flex flex-col justify-between shrink-0 snap-start relative group shadow-sm border border-sky-100 card-hover-tilt"
               >
                 {/* Top Banner Cover Image */}
                 <div className="h-44 overflow-hidden relative border-b border-slate-100" aria-hidden="true">
@@ -563,7 +565,7 @@ export default function HomePage() {
           <Link
             href="/contact"
             aria-label="Start your digital audit project consult now"
-            className="px-10 py-4 font-manrope font-bold text-xs uppercase tracking-widest text-deep-black bg-alvision-blue hover:bg-alvision-secondary hover:text-white transition-all duration-300 shadow-md hover:shadow-lg hover:shadow-sky-200/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alvision-blue"
+            className="px-10 py-4 font-manrope font-bold text-xs uppercase tracking-widest text-deep-black bg-alvision-blue hover:bg-alvision-secondary hover:text-white transition-all duration-300 shadow-md hover:shadow-lg hover:shadow-sky-200/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alvision-blue btn-shimmer"
           >
             Start Project Consultation
           </Link>

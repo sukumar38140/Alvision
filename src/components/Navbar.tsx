@@ -83,15 +83,14 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop Nav */}
           <nav role="navigation" aria-label="Main navigation" className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 href={link.path}
-                className={`text-[12px] font-semibold tracking-widest uppercase transition-colors duration-300 font-inter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alvision-blue rounded-md px-2 py-1 ${
+                className={`text-[12px] font-semibold tracking-widest uppercase transition-colors duration-300 font-inter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alvision-blue rounded-md px-2 py-1 nav-link-hover ${
                   isActive(link.path) 
-                    ? 'text-alvision-blue font-bold' 
+                    ? 'text-alvision-blue font-bold active' 
                     : 'text-studio-deep-dark/60 hover:text-studio-deep-dark'
                 }`}
               >

@@ -6,6 +6,7 @@ import {
   Mail, ShoppingBag, CheckCircle, ChevronRight, ArrowRight 
 } from 'lucide-react';
 import Link from 'next/link';
+import ScrollReveal from '@/components/ScrollReveal';
 
 export default function ServicesPage() {
   const [activeTab, setActiveTab] = useState(0);
@@ -129,13 +130,19 @@ export default function ServicesPage() {
       {/* 1. Header Hero */}
       <section className="py-8 md:py-12 text-center relative z-10" aria-label="Services intro">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="text-gradient-blue text-xs md:text-sm font-extrabold uppercase tracking-widest block mb-4 font-inter">OUR DEPARTMENTS</span>
-          <h1 className="font-manrope font-800 text-4xl sm:text-5xl md:text-6xl mb-6">
-            Digital Capabilities That Drive Value
-          </h1>
-          <p className="max-w-2xl mx-auto text-slate-500 text-base md:text-lg leading-relaxed font-inter">
-            Explore our 8 specialized services. We focus on technical precision and visual excellence to build sustainable growth.
-          </p>
+          <ScrollReveal variant="fade-down" duration={600}>
+            <span className="text-gradient-blue text-xs md:text-sm font-extrabold uppercase tracking-widest block mb-4 font-inter">OUR DEPARTMENTS</span>
+          </ScrollReveal>
+          <ScrollReveal variant="fade-up" delay={100} duration={700}>
+            <h1 className="font-manrope font-800 text-4xl sm:text-5xl md:text-6xl mb-6">
+              Digital Capabilities That Drive Value
+            </h1>
+          </ScrollReveal>
+          <ScrollReveal variant="fade-up" delay={200} duration={700}>
+            <p className="max-w-2xl mx-auto text-slate-500 text-base md:text-lg leading-relaxed font-inter">
+              Explore our 8 specialized services. We focus on technical precision and visual excellence to build sustainable growth.
+            </p>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -145,44 +152,46 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             
             {/* Left side: Navigation list */}
-            <div className="lg:col-span-4 space-y-2" role="tablist" aria-label="Capability list tabs">
+            <ScrollReveal variant="fade-right" duration={700} className="lg:col-span-4 space-y-2" as="div">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-4 font-inter px-3">Service Selector</span>
-              {services.map((srv, idx) => {
-                const Icon = srv.icon;
-                return (
-                  <button
-                    key={idx}
-                    role="tab"
-                    id={`service-tab-${idx}`}
-                    aria-selected={activeTab === idx}
-                    aria-controls={`service-panel-${idx}`}
-                    onClick={() => {
-                      setActiveTab(idx);
-                      setFormSubmitted(false);
-                    }}
-                    className={`w-full text-left px-4 py-4 rounded-xl font-manrope font-bold text-sm md:text-base flex items-center justify-between transition-all duration-300 border focus-visible:ring-2 focus-visible:ring-alvision-blue focus-visible:outline-none ${
-                      activeTab === idx 
-                        ? 'bg-alvision-blue text-deep-black border-alvision-blue shadow-lg shadow-alvision-blue/25 scale-[1.01]' 
-                        : 'bg-white hover:bg-slate-50 border-sky-100 text-slate-500 hover:text-dark-navy hover:border-slate-350 shadow-sm'
-                    }`}
-                  >
-                    <span className="flex items-center gap-3.5">
-                      <Icon size={18} aria-hidden="true" />
-                      {srv.title}
-                    </span>
-                    <ChevronRight size={16} className={`transition-transform duration-300 ${activeTab === idx ? 'translate-x-0.5' : 'opacity-40'}`} aria-hidden="true" />
-                  </button>
-                );
-              })}
-            </div>
+              <div role="tablist" aria-label="Capability list tabs" className="space-y-2">
+                {services.map((srv, idx) => {
+                  const Icon = srv.icon;
+                  return (
+                    <button
+                      key={idx}
+                      role="tab"
+                      id={`service-tab-${idx}`}
+                      aria-selected={activeTab === idx}
+                      aria-controls={`service-panel-${idx}`}
+                      onClick={() => {
+                        setActiveTab(idx);
+                        setFormSubmitted(false);
+                      }}
+                      className={`w-full text-left px-4 py-3.5 rounded-xl font-manrope font-bold text-sm md:text-base flex items-center justify-between transition-all duration-300 border focus-visible:ring-2 focus-visible:ring-alvision-blue focus-visible:outline-none ${
+                        activeTab === idx 
+                          ? 'bg-alvision-blue text-deep-black border-alvision-blue shadow-lg shadow-alvision-blue/25 scale-[1.01]' 
+                          : 'bg-white hover:bg-slate-50 border-sky-100 text-slate-500 hover:text-dark-navy hover:border-slate-350 shadow-sm'
+                      }`}
+                    >
+                      <span className="flex items-center gap-3.5">
+                        <Icon size={18} aria-hidden="true" />
+                        {srv.title}
+                      </span>
+                      <ChevronRight size={16} className={`transition-transform duration-300 ${activeTab === idx ? 'translate-x-0.5' : 'opacity-40'}`} aria-hidden="true" />
+                    </button>
+                  );
+                })}
+              </div>
+            </ScrollReveal>
 
             {/* Right side: Detailed View */}
-            <div className="lg:col-span-8">
+            <ScrollReveal variant="fade-left" delay={150} duration={700} className="lg:col-span-8" as="div">
               <div 
                 role="tabpanel"
                 id={`service-panel-${activeTab}`}
                 aria-labelledby={`service-tab-${activeTab}`}
-                className="glass-panel p-6 md:p-10 rounded-3xl border border-sky-100 flex flex-col justify-between min-h-[600px] shadow-sm bg-white"
+                className="glass-panel p-6 md:p-10 rounded-3xl border border-sky-100 flex flex-col justify-between min-h-[600px] shadow-sm bg-white card-hover-tilt"
               >
                 
                 {/* Upper description */}
@@ -200,11 +209,11 @@ export default function ServicesPage() {
                   </div>
 
                   {/* Service Graphic Visual mockup */}
-                  <div className="w-full h-48 md:h-64 rounded-2xl overflow-hidden border border-sky-100/60 mb-6 bg-slate-55 shadow-sm" aria-hidden="true">
+                  <div className="w-full h-48 md:h-64 rounded-2xl overflow-hidden border border-sky-100/60 mb-6 bg-slate-55 shadow-sm relative group" aria-hidden="true">
                     <img 
                       src={services[activeTab].image} 
                       alt="" 
-                      className="w-full h-full object-cover pointer-events-none"
+                      className="w-full h-full object-cover pointer-events-none group-hover:scale-103 transition-transform duration-700"
                     />
                   </div>
 
@@ -233,12 +242,12 @@ export default function ServicesPage() {
                   {formSubmitted ? (
                     <div className="bg-alvision-blue/5 border border-alvision-blue/20 rounded-xl p-6 text-center">
                       <span className="font-manrope font-bold text-gradient text-lg block mb-1">Callback Registered!</span>
-                      <p className="text-slate-500 text-xs font-inter">We will follow up regarding our {services[activeTab].title} capabilities.</p>
+                      <p className="text-slate-550 text-xs font-inter">We will follow up regarding our {services[activeTab].title} capabilities.</p>
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
                       <div className="sm:col-span-4">
-                        <label htmlFor="name-input" className="block text-[10px] font-bold text-slate-650 uppercase tracking-wider mb-2 font-inter">Your Name</label>
+                        <label htmlFor="name-input" className="block text-[10px] font-bold text-slate-655 uppercase tracking-wider mb-2 font-inter">Your Name</label>
                         <input 
                           id="name-input"
                           type="text" 
@@ -250,7 +259,7 @@ export default function ServicesPage() {
                         />
                       </div>
                       <div className="sm:col-span-4">
-                        <label htmlFor="email-input" className="block text-[10px] font-bold text-slate-650 uppercase tracking-wider mb-2 font-inter">Email Address</label>
+                        <label htmlFor="email-input" className="block text-[10px] font-bold text-slate-655 uppercase tracking-wider mb-2 font-inter">Email Address</label>
                         <input 
                           id="email-input"
                           type="email" 
@@ -265,7 +274,7 @@ export default function ServicesPage() {
                         <button 
                           type="submit"
                           aria-label={`Submit callback request for ${services[activeTab].title}`}
-                          className="w-full py-3 px-4 font-manrope font-bold text-xs text-deep-black bg-gradient-to-r from-alvision-blue to-glow-blue rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alvision-blue"
+                          className="w-full py-3 px-4 font-manrope font-bold text-xs text-deep-black bg-gradient-to-r from-alvision-blue to-glow-blue rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alvision-blue btn-shimmer"
                         >
                           Request Callback <ArrowRight size={14} aria-hidden="true" />
                         </button>
@@ -275,7 +284,7 @@ export default function ServicesPage() {
                 </div>
 
               </div>
-            </div>
+            </ScrollReveal>
 
           </div>
         </div>
@@ -283,16 +292,16 @@ export default function ServicesPage() {
 
       {/* 3. Technology Alignment statement - White Background */}
       <section className="py-10 text-center relative z-10 bg-white" aria-label="Technology integration standards">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ScrollReveal variant="fade-up" duration={600} className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h3 className="font-manrope font-bold text-xl md:text-2xl mb-4 text-dark-navy">Technology Partner Integration</h3>
-          <p className="text-slate-500 text-xs md:text-sm max-w-2xl mx-auto leading-relaxed mb-6 font-inter">
+          <p className="text-slate-550 text-xs md:text-sm max-w-2xl mx-auto leading-relaxed mb-6 font-inter">
             Through our partnership network (including Sanath Pvt Ltd), we deliver cutting-edge automation, machine learning filters, analytics dashboards, and lightning-fast software assets alongside creative content pipelines.
           </p>
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-xs font-semibold text-slate-500 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
             100% Core Web Vital Audit Target Compliant
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
     </main>
