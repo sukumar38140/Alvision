@@ -83,7 +83,7 @@ export default function LiquidCursor() {
         return {
           width: 100,
           height: 100,
-          backgroundColor: 'transparent',
+          backgroundColor: 'rgba(14, 165, 233, 0)',
           border: '2px dashed rgba(14, 165, 233, 0.3)',
           mixBlendMode: 'normal' as const,
         };
@@ -92,8 +92,8 @@ export default function LiquidCursor() {
         return {
           width: 16,
           height: 16,
-          backgroundColor: '#0EA5E9',
-          border: 'none',
+          backgroundColor: 'rgba(14, 165, 233, 1)',
+          border: '1px solid rgba(14, 165, 233, 0)',
           mixBlendMode: 'normal' as const,
         };
     }
